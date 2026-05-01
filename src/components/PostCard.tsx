@@ -25,7 +25,7 @@ const PostCard = ({ post }: { post: Post }) => {
 
   const handleAuthorClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    router.push(`/profile/${currentPost.author.username}`);
+    router.push(`/profile/${currentPost.author.id}`);
   };
 
   return (

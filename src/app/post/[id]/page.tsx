@@ -58,7 +58,7 @@ const PostDetailPage = () => {
   const handleAuthorClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (post) {
-      router.push(`/profile/${post.author.username}`);
+      router.push(`/profile/${post.author.id}`);
     }
   };
 
@@ -135,7 +135,7 @@ const PostDetailPage = () => {
                     className="comment-author"
                     onClick={(e) => {
                       e.stopPropagation();
-                      router.push(`/profile/${comment.author.username}`);
+                      router.push(`/profile/${comment.author.id}`);
                     }}
                   >
                     {comment.author.username}

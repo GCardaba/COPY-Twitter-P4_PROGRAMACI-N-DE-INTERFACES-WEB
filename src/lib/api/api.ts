@@ -4,9 +4,9 @@ import { Post, Comment, User } from "@/types";
 
 export const api = axios.create({
   baseURL: "https://backend-p4-klvc.onrender.com/api",
-  timeout: 15000,
+  timeout: 150000,
   headers: {
-    "x-nombre": "Gabri",
+    "x-nombre": "nombrePrueba",
   },
 });
 
@@ -15,7 +15,7 @@ api.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-  config.headers["x-nombre"] = "Gabri";
+  config.headers["x-nombre"] = "nombrePrueba";
   return config;
 });
 
@@ -142,16 +142,26 @@ export const getComments = async (id: string) => {
   return post.comments;
 };
 
-export const getProfile = async (username: string) => {
-  const response = await api.get(`/users/${username}/profile`);
+export const getProfile = async (id: string) => {
+  const response = await api.get(`/users/${id}/profile`);
 
-  return normalizeUser(response.data.user || response.data);
+  return {
+    user: normalizeUser(response.data.user || response.data),
+    posts: Array.isArray(response.data.posts) 
+      ? response.data.posts.map((p: any) => normalizePost(p)) 
+      : []
+  };
 };
 
 export const getMyProfile = async () => {
   const response = await api.get("/users/me");
 
-  return normalizeUser(response.data.user || response.data);
+  return {
+    user: normalizeUser(response.data.user || response.data),
+    posts: Array.isArray(response.data.posts) 
+      ? response.data.posts.map((p: any) => normalizePost(p)) 
+      : []
+  };
 };
 
 export const followUser = async (id: string) => {
@@ -166,15 +176,4 @@ export const unfollowUser = async (id: string) => {
   return normalizeUser(response.data.user || response.data);
 };
 
-export const getUserPosts = async (username: string, page: number) => {
-  const response = await api.get(
-    `/users/${username}/posts?page=${page}&limit=10`,
-  );
 
-  const posts = response.data.posts.map((post: any) => normalizePost(post));
-
-  return {
-    posts,
-    totalPages: response.data.totalPaginas || 1,
-  };
-};

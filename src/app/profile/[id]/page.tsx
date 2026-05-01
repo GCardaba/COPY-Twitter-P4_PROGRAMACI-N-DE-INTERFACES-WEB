@@ -1,7 +1,7 @@
 'use client';
 
 import PostCard from "@/components/PostCard";
-import { followUser, getMyProfile, getProfile, getUserPosts, unfollowUser } from "@/lib/api/api";
+import { followUser, getMyProfile, getProfile, unfollowUser } from "@/lib/api/api";
 import { Post, User } from "@/types";
 import { AxiosError } from "axios";
 import { useParams, useRouter } from "next/navigation";
@@ -9,25 +9,24 @@ import { useEffect, useState } from "react";
 import Header from "@/components/Header";
 
 const ProfilePage = () => {
-  const { username } = useParams();
+  const { id } = useParams();
   const router = useRouter();
 
   const [profile, setProfile] = useState<User | null>(null);
   const [posts, setPosts] = useState<Post[]>([]);
 
-  const [page, setPage] = useState<number>(1);
-  const [totalPages, setTotalPages] = useState<number>(1);
 
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
 
   useEffect(() => {
     const loadProfile =
-      username === "me" ? getMyProfile() : getProfile(String(username));
+      id === "me" ? getMyProfile() : getProfile(String(id));
 
     loadProfile
       .then((data) => {
-        setProfile(data);
+        setProfile(data.user);
+        setPosts(data.posts);
       })
       .catch((e: AxiosError) => {
         setError(e.message);
@@ -35,26 +34,29 @@ const ProfilePage = () => {
       .finally(() => {
         setLoading(false);
       });
-  }, [username]);
-
-  useEffect(() => {
-    if (!profile) return;
-
-    getUserPosts(profile.username, page).then((data) => {
-      setPosts(data.posts);
-      setTotalPages(data.totalPages);
-    });
-  }, [profile, page]);
+  }, [id]);
 
   const toggleFollow = async () => {
     if (!profile) return;
 
-    if (profile.isFollowing) {
-      const updated = await unfollowUser(profile.id);
-      setProfile(updated);
-    } else {
-      const updated = await followUser(profile.id);
-      setProfile(updated);
+    try {
+      if (profile.isFollowing) {
+        await unfollowUser(profile.id);
+        setProfile({
+          ...profile,
+          isFollowing: false,
+          followers: Math.max(0, profile.followers - 1),
+        });
+      } else {
+        await followUser(profile.id);
+        setProfile({
+          ...profile,
+          isFollowing: true,
+          followers: profile.followers + 1,
+        });
+      }
+    } catch (err) {
+      console.error("Error toggling follow:", err);
     }
   };
 
@@ -82,7 +84,7 @@ const ProfilePage = () => {
                 <div className="profile-info">
                   <h1 className="profile-name">{profile.username}</h1>
 
-                  {username !== "me" && (
+                  {id !== "me" && (
                     <button className="follow-button" onClick={toggleFollow}>
                       {profile.isFollowing ? "Siguiendo" : "Seguir"}
                     </button>
@@ -112,27 +114,7 @@ const ProfilePage = () => {
               ))}
             </section>
 
-            {posts.length > 0 && (
-              <div className="pagination">
-                <button
-                  className="secondary-button"
-                  disabled={page === 1}
-                  onClick={() => setPage(page - 1)}
-                >
-                  Anterior
-                </button>
 
-                <span>{page} / {totalPages}</span>
-
-                <button
-                  className="secondary-button"
-                  disabled={page === totalPages}
-                  onClick={() => setPage(page + 1)}
-                >
-                  Siguiente
-                </button>
-              </div>
-            )}
           </>
         )}
       </main>
