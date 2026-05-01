@@ -45,6 +45,7 @@ const PostDetailPage = () => {
   };
 
   const sendComment = async () => {
+    // TODO : validar que el texto no tenga ningun CVE
     if (!post) return;
     if (commentContent.trim() === "") return;
 
@@ -52,6 +53,13 @@ const PostDetailPage = () => {
 
     setPost(updatedPost);
     setCommentContent("");
+  };
+
+  const handleAuthorClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (post) {
+      router.push(`/profile/${post.author.username}`);
+    }
   };
 
   return (
@@ -75,7 +83,7 @@ const PostDetailPage = () => {
 
                 <div className="post-body">
                   <div className="post-header">
-                    <span className="post-author">
+                    <span className="post-author" onClick={handleAuthorClick}>
                       {post.author.username}
                     </span>
 
@@ -123,7 +131,13 @@ const PostDetailPage = () => {
             <section className="comments-list">
               {post.comments.map((comment) => (
                 <div key={comment.id} className="comment">
-                  <strong>
+                  <strong
+                    className="comment-author"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      router.push(`/profile/${comment.author.username}`);
+                    }}
+                  >
                     {comment.author.username}
                   </strong>
 

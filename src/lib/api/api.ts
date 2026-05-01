@@ -4,26 +4,21 @@ import { Post, Comment, User } from "@/types";
 
 export const api = axios.create({
   baseURL: "https://backend-p4-klvc.onrender.com/api",
-  timeout: 5000,
+  timeout: 15000,
   headers: {
     "x-nombre": "Gabri",
   },
 });
 
-// Interceptor para añadir token a cada request
 api.interceptors.request.use((config) => {
   const token = getToken();
-
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-
   config.headers["x-nombre"] = "Gabri";
-
   return config;
 });
 
-// Funciones de normalización para adaptarse a diferentes formatos de API
 const normalizeUser = (user: any): User => {
   return {
     id: String(user?._id || user?.id || ""),
@@ -71,7 +66,6 @@ const normalizePost = (post: any): Post => {
   };
 };
 
-// API Functions
 export const login = async (email: string, password: string) => {
   const response = await api.post("/auth/login", {
     email,
@@ -149,7 +143,7 @@ export const getComments = async (id: string) => {
 };
 
 export const getProfile = async (username: string) => {
-  const response = await api.get(`/users/${username}`);
+  const response = await api.get(`/users/${username}/profile`);
 
   return normalizeUser(response.data.user || response.data);
 };

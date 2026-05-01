@@ -252,6 +252,12 @@ a {
 
 .post-author {
   font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.post-author:hover {
+  color: #3867e8;
 }
 
 .post-date {
@@ -434,6 +440,17 @@ a {
 .comment strong {
   color: #0f172a;
   font-weight: bold;
+}
+
+.comment-author {
+  color: #0f172a;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.comment-author:hover {
+  color: #3867e8;
 }
 
 .comment p {

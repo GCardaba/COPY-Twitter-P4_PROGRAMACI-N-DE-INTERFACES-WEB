@@ -27,10 +27,10 @@ const HomePage = () => {
         setTotalPages(data.totalPages);
       })
       .catch((e: AxiosError) => {
-        console.log(e.response?.data);
+        console.log("Error cargando posts:", e.response?.data);
 
         if (e.response?.status === 500) {
-          setError("El servidor ha devuelto un error al cargar las publicaciones.");
+          setError("Error del servidor al cargar publicaciones.");
         } else if (e.response?.status === 401) {
           setError("No autorizado. Cierra sesión y vuelve a entrar.");
         } else if (e.response?.status === 404) {
@@ -61,8 +61,10 @@ const HomePage = () => {
     } catch (e) {
       const error = e as AxiosError;
 
+      console.log("Error publicando post:", error.response?.data);
+
       if (error.response?.status === 500) {
-        setError("El servidor ha devuelto un error al publicar.");
+        setError("Error del servidor al publicar.");
       } else if (error.response?.status === 401) {
         setError("No autorizado. Cierra sesión y vuelve a entrar.");
       } else {

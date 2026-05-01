@@ -23,6 +23,11 @@ const PostCard = ({ post }: { post: Post }) => {
     setCurrentPost(updated);
   };
 
+  const handleAuthorClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    router.push(`/profile/${currentPost.author.username}`);
+  };
+
   return (
     <div
       className="post-card"
@@ -35,7 +40,7 @@ const PostCard = ({ post }: { post: Post }) => {
 
         <div className="post-body">
           <div className="post-header">
-            <span className="post-author">
+            <span className="post-author" onClick={handleAuthorClick}>
               {currentPost.author.username}
             </span>
 
