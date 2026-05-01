@@ -1,5 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Proyecto Frontend P4 - Twitter Clone
 
+## Estructura de Navegación
+La aplicación utiliza Next.js con *App Router*. La navegación se ha estructurado utilizando rutas dinámicas para los perfiles y las publicaciones:
+- `/` (Home): Muestra el timeline principal.
+- `/login`: Permite el inicio de sesión y registro.
+- `/profile/[id]`: Muestra el perfil de un usuario, junto a sus estadísticas y posts.
+- `/post/[id]`: Muestra el detalle de una publicación específica y sus comentarios.
+
+## Gestión de Datos Anidados de la API
+Uno de los principales retos fue manejar los datos anidados que devuelve la API (por ejemplo, el campo de autor dentro de un post, o comentarios dentro de otro post). Para solucionarlo, se crearon funciones normalizadoras (`normalizeUser`, `normalizePost`, `normalizeComment`) en `src/lib/api/api.ts`. Estas funciones se encargan de mapear las propiedades devueltas por el backend (como `_id`, `id`, `contenido`, `autor`) a un formato consistente de TypeScript (`Post`, `User`, `Comment`), asegurando que todos los componentes reciban una estructura limpia y fácil de iterar en la interfaz. También se ajustó la llamada al perfil para unificar tanto la extracción del usuario como la extracción del array de publicaciones desde un mismo objeto.
+
+## Problemas Encontrados y Soluciones
+
+### 1. Rutas de Perfiles (Username vs ID)
+Originalmente la idea era que en la barra de direcciones del cliente apareciera el `username` del usuario al visitar su perfil (ej. `/profile/john_doe`). Sin embargo, los endpoints del backend (`GET /api/users/{id}/profile`) exigen obligatoriamente enviar el identificador único (`id`) de la base de datos para recuperar la información. Al no contar con un endpoint intermedio que permitiese resolver un username a su respectivo ID de forma eficiente, se tuvo que sacrificar la URL ideal y cambiar la ruta del cliente a `/profile/[id]`, para que coincida directamente con lo que espera el backend.
+
+### 2. Implementación de Tokens de Autenticación
+Debido a que no pude asistir a la clase donde se explicaron los tokens, la implementación actual de la autenticación se ha llevado a cabo revisando tutoriales online y preguntando a compañeros. Es posible que el flujo de manejo del token no sea el más óptimo o siga las mejores prácticas al 100%, pero cumple su función básica en los interceptores de Axios para autorizar las peticiones necesarias al backend.
+
+---
+
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 ## Getting Started
 
 First, run the development server:

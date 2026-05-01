@@ -4,9 +4,9 @@ import { Post, Comment, User } from "@/types";
 
 export const api = axios.create({
   baseURL: "https://backend-p4-klvc.onrender.com/api",
-  timeout: 150000,
+  timeout: 100000,
   headers: {
-    "x-nombre": "nombrePrueba",
+    "x-nombre": "Gabriel Cardaba Lopez",
   },
 });
 
@@ -15,7 +15,7 @@ api.interceptors.request.use((config) => {
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
-  config.headers["x-nombre"] = "nombrePrueba";
+  config.headers["x-nombre"] = "Gabriel Cardaba Lopez";
   return config;
 });
 
@@ -147,9 +147,9 @@ export const getProfile = async (id: string) => {
 
   return {
     user: normalizeUser(response.data.user || response.data),
-    posts: Array.isArray(response.data.posts) 
-      ? response.data.posts.map((p: any) => normalizePost(p)) 
-      : []
+    posts: Array.isArray(response.data.posts)
+      ? response.data.posts.map((p: any) => normalizePost(p))
+      : [],
   };
 };
 
@@ -158,9 +158,9 @@ export const getMyProfile = async () => {
 
   return {
     user: normalizeUser(response.data.user || response.data),
-    posts: Array.isArray(response.data.posts) 
-      ? response.data.posts.map((p: any) => normalizePost(p)) 
-      : []
+    posts: Array.isArray(response.data.posts)
+      ? response.data.posts.map((p: any) => normalizePost(p))
+      : [],
   };
 };
 
@@ -175,5 +175,3 @@ export const unfollowUser = async (id: string) => {
 
   return normalizeUser(response.data.user || response.data);
 };
-
-
