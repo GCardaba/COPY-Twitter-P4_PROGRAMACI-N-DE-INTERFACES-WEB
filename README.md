@@ -8,7 +8,7 @@ La aplicación utiliza Next.js con *App Router*. La navegación se ha estructura
 - `/post/[id]`: Muestra el detalle de una publicación específica y sus comentarios.
 
 ## Gestión de Datos Anidados de la API
-Uno de los principales retos fue manejar los datos anidados que devuelve la API (por ejemplo, el campo de autor dentro de un post, o comentarios dentro de otro post). Para solucionarlo, se crearon funciones normalizadoras (`normalizeUser`, `normalizePost`, `normalizeComment`) en `src/lib/api/api.ts`. Estas funciones se encargan de mapear las propiedades devueltas por el backend (como `_id`, `id`, `contenido`, `autor`) a un formato consistente de TypeScript (`Post`, `User`, `Comment`), asegurando que todos los componentes reciban una estructura limpia y fácil de iterar en la interfaz. También se ajustó la llamada al perfil para unificar tanto la extracción del usuario como la extracción del array de publicaciones desde un mismo objeto.
+Uno de los principales retos ha sido manejar los datos anidados que devuelve la API (por ejemplo, el campo de autor dentro de un post, o comentarios dentro de otro post). Para solucionarlo, se crearon funciones normalizadoras (`normalizeUser`, `normalizePost`, `normalizeComment`) en `src/lib/api/api.ts`. Estas funciones se encargan de mapear las propiedades devueltas por el backend (como `_id`, `id`, `contenido`, `autor`) a otro formato mas simple (`Post`, `User`, `Comment`), para que los componentes reciban una estructura limpia y mas comoda de usar.
 
 ## Problemas Encontrados y Soluciones
 

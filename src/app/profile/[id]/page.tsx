@@ -45,14 +45,14 @@ const ProfilePage = () => {
         setProfile({
           ...profile,
           isFollowing: false,
-          followers: Math.max(0, profile.followers - 1),
+          followers: Math.max(0, (profile.followers || 0) - 1),
         });
       } else {
         await followUser(profile.id);
         setProfile({
           ...profile,
           isFollowing: true,
-          followers: profile.followers + 1,
+          followers: (profile.followers || 0) + 1,
         });
       }
     } catch (err) {
